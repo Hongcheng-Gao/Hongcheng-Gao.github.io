@@ -26,9 +26,44 @@ redirect_from:
 # 🔥 News
 
 <style>
+  .homepage-news-frame {
+    --news-accent: #386888;
+    border: 1px solid #91a9b9;
+    border-radius: 0.45rem;
+  }
+  .homepage-news-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35em 0.8em;
+    padding: 0.45em 0.8em;
+    color: #234a66;
+    background: #edf4f8;
+    border-bottom: 1px solid #bdcfdc;
+    border-radius: 0.4rem 0.4rem 0 0;
+    font-size: 0.9em;
+  }
+  .homepage-news-toolbar [hidden], .homepage-news-toolbar[hidden] {
+    display: none;
+  }
+  .homepage-news-toolbar button {
+    padding: 0.2em 0.55em;
+    color: inherit;
+    font: inherit;
+    background: white;
+    border: 1px solid #87a1b3;
+    border-radius: 0.3em;
+    cursor: pointer;
+  }
+  .homepage-news-toolbar button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
   #homepage-news {
-    max-height: 10em;
+    max-height: 20em;
     overflow-y: auto;
+    scrollbar-color: var(--news-accent) #edf4f8;
     scrollbar-gutter: stable;
     scroll-snap-type: y proximity;
   }
@@ -36,7 +71,7 @@ redirect_from:
     display: grid;
     grid-auto-rows: 1fr;
     margin: 0;
-    padding: 0 0 0 1.4em;
+    padding: 0 0.8em 0 2em;
   }
   #homepage-news > ul > li {
     margin: 0;
@@ -44,13 +79,21 @@ redirect_from:
     line-height: 1.5;
     scroll-snap-align: start;
   }
-  #homepage-news:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  #homepage-news:focus-visible, .homepage-news-toolbar button:focus-visible {
+    outline: 2px solid var(--news-accent);
+    outline-offset: -2px;
   }
 </style>
 
-<div id="homepage-news" role="region" aria-label="News" tabindex="0">
+<div class="homepage-news-frame">
+<div class="homepage-news-toolbar" id="homepage-news-toolbar">
+  <strong id="homepage-news-hint"><span aria-hidden="true">↕</span> Scroll for more news</strong>
+  <span id="homepage-news-controls" hidden>
+    <button type="button" id="homepage-news-newer" aria-controls="homepage-news" disabled>↑ Newer</button>
+    <button type="button" id="homepage-news-older" aria-controls="homepage-news">Older ↓</button>
+  </span>
+</div>
+<div id="homepage-news" role="region" aria-label="News" aria-describedby="homepage-news-hint" tabindex="0">
 <ul>
   <li><em>2026.12</em>: Five papers accepted to <a href="#iclr-2027"><strong>ICLR 2027</strong></a>.</li>
   <li><em>2026.10</em>: Selected as NeurIPS 2026 <strong>Top Area Chair</strong>.</li>
@@ -74,27 +117,43 @@ redirect_from:
   <li><em>2022.08</em>: 🎉 One paper accepted by NAACL 2022!</li>
 </ul>
 </div>
+</div>
 
 <script>
   (() => {
     const region = document.getElementById('homepage-news');
     const list = region.querySelector('ul');
+    const pageSize = 10;
+    const toolbar = document.getElementById('homepage-news-toolbar');
+    const newer = document.getElementById('homepage-news-newer');
+    const older = document.getElementById('homepage-news-older');
 
-    function fitFiveItems() {
-      const sixth = list.children[5];
-      if (sixth) {
-        const height = sixth.getBoundingClientRect().top - list.getBoundingClientRect().top;
-        region.style.maxHeight = height + 'px';
+    function updateButtons() {
+      newer.disabled = region.scrollTop <= 1;
+      older.disabled = region.scrollHeight - region.clientHeight - region.scrollTop <= 1;
+    }
+
+    function fitNews() {
+      const nextItem = list.children[pageSize];
+      toolbar.hidden = !nextItem;
+      if (nextItem) {
+        const pageHeight = nextItem.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        region.style.maxHeight = pageHeight + 'px';
       } else {
         region.style.maxHeight = 'none';
       }
+      updateButtons();
     }
 
-    fitFiveItems();
+    newer.addEventListener('click', () => { region.scrollTop -= region.clientHeight; });
+    older.addEventListener('click', () => { region.scrollTop += region.clientHeight; });
+    region.addEventListener('scroll', updateButtons, { passive: true });
+    document.getElementById('homepage-news-controls').hidden = false;
+    fitNews();
     if ('ResizeObserver' in window) {
-      new ResizeObserver(fitFiveItems).observe(list);
+      new ResizeObserver(fitNews).observe(list);
     } else {
-      window.addEventListener('resize', fitFiveItems);
+      window.addEventListener('resize', fitNews);
     }
   })();
 </script>
@@ -165,15 +224,15 @@ Baolong Bi, Shenghua Liu, Yiwei Wang, Lingrui Mei, **Hongcheng Gao**, Junfeng Fa
 Shijia Ge, Alex Zhou, Jianshu Zeng, Yexing Wan, Di Wu, Zelin Zheng, Yazhe Wang, Zhiqi Jia, Xuan Shangguan, Jay Zhu, Yijun Liu, Xiao He†, **Hongcheng Gao**†<br>
 ***ICLR 2027***
 
-- **When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks**<br>
+- **When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks** [\[Paper\]](https://arxiv.org/abs/2610.41857)<br>
 Alex Zhou, Junhao Wu, **Hongcheng Gao**, Xueyang Zhou, Di Zhu, Zhenghao Zhang, Yixiao Huo, Yongchao Chen<br>
 ***ICLR 2027***
 
-- **Suppression or Relocation? Safe-Anchored Relocation for LLM Unlearning**<br>
+- **Suppression or Relocation? Safe-Anchored Relocation for LLM Unlearning** [\[OpenReview\]](https://openreview.net/forum?id=d943RAfDAV)<br>
 Peng Cui, Xiaotian Lin, **Hongcheng Gao**, Luqing Wang, Yuyu Luo, Lijie Hu<br>
 ***ICLR 2027***
 
-- **OmniaBench: Benchmarking General AI Agents Across Diverse Scenarios**<br>
+- **OmniaBench: Benchmarking General AI Agents Across Diverse Scenarios** [\[Paper\]](https://arxiv.org/abs/2607.14989)<br>
 Chengyu Shen, Yujie Fu, Gangtao Xin, Yanheng Hou, Wenlong Fei, Guojie Zhu, Jiawei Li, **Hongcheng Gao** et al.<br>
 ***ICLR 2027***
 

@@ -35,8 +35,8 @@ redirect_from:
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.35em 0.8em;
+    justify-content: flex-end;
+    gap: 0.4em;
     padding: 0.45em 0.8em;
     color: #234a66;
     background: #edf4f8;
@@ -44,7 +44,7 @@ redirect_from:
     border-radius: 0.4rem 0.4rem 0 0;
     font-size: 0.9em;
   }
-  .homepage-news-toolbar [hidden], .homepage-news-toolbar[hidden] {
+  .homepage-news-toolbar[hidden] {
     display: none;
   }
   .homepage-news-toolbar button {
@@ -68,8 +68,7 @@ redirect_from:
     scroll-snap-type: y proximity;
   }
   #homepage-news > ul {
-    display: grid;
-    grid-auto-rows: 1fr;
+    display: block;
     margin: 0;
     padding: 0 0.8em 0 2em;
   }
@@ -79,6 +78,12 @@ redirect_from:
     line-height: 1.5;
     scroll-snap-align: start;
   }
+  @media (max-width: 48rem) {
+    #homepage-news > ul > li {
+      padding: 0.1em 0;
+      line-height: 1.35;
+    }
+  }
   #homepage-news:focus-visible, .homepage-news-toolbar button:focus-visible {
     outline: 2px solid var(--news-accent);
     outline-offset: -2px;
@@ -86,14 +91,11 @@ redirect_from:
 </style>
 
 <div class="homepage-news-frame">
-<div class="homepage-news-toolbar" id="homepage-news-toolbar">
-  <strong id="homepage-news-hint"><span aria-hidden="true">↕</span> Scroll for more news</strong>
-  <span id="homepage-news-controls" hidden>
-    <button type="button" id="homepage-news-newer" aria-controls="homepage-news" disabled>↑ Newer</button>
-    <button type="button" id="homepage-news-older" aria-controls="homepage-news">Older ↓</button>
-  </span>
+<div class="homepage-news-toolbar" id="homepage-news-toolbar" hidden>
+  <button type="button" id="homepage-news-newer" aria-controls="homepage-news" disabled>↑ Newer</button>
+  <button type="button" id="homepage-news-older" aria-controls="homepage-news">Older ↓</button>
 </div>
-<div id="homepage-news" role="region" aria-label="News" aria-describedby="homepage-news-hint" tabindex="0">
+<div id="homepage-news" role="region" aria-label="News" tabindex="0">
 <ul>
   <li><em>2026.12</em>: Five papers accepted to <a href="#iclr-2027"><strong>ICLR 2027</strong></a>.</li>
   <li><em>2026.10</em>: Selected as NeurIPS 2026 <strong>Top Area Chair</strong>.</li>
@@ -127,6 +129,9 @@ redirect_from:
     const toolbar = document.getElementById('homepage-news-toolbar');
     const newer = document.getElementById('homepage-news-newer');
     const older = document.getElementById('homepage-news-older');
+    const items = Array.from(list.children);
+    const lastStart = Math.max(0, items.length - pageSize);
+    let pageStart = 0;
 
     function updateButtons() {
       newer.disabled = region.scrollTop <= 1;
@@ -134,21 +139,29 @@ redirect_from:
     }
 
     function fitNews() {
-      const nextItem = list.children[pageSize];
-      toolbar.hidden = !nextItem;
-      if (nextItem) {
-        const pageHeight = nextItem.getBoundingClientRect().top - list.getBoundingClientRect().top;
-        region.style.maxHeight = pageHeight + 'px';
-      } else {
+      toolbar.hidden = items.length <= pageSize;
+      if (toolbar.hidden) {
         region.style.maxHeight = 'none';
+        return;
       }
+      const top = items[pageStart].getBoundingClientRect().top;
+      const bottom = items[pageStart + pageSize - 1].getBoundingClientRect().bottom;
+      region.style.maxHeight = (bottom - top) + 'px';
       updateButtons();
     }
 
-    newer.addEventListener('click', () => { region.scrollTop -= region.clientHeight; });
-    older.addEventListener('click', () => { region.scrollTop += region.clientHeight; });
+    function turnPage(direction) {
+      const top = region.getBoundingClientRect().top;
+      const first = items.findIndex(item => item.getBoundingClientRect().bottom > top + 1);
+      pageStart = Math.max(0, Math.min(lastStart, first + direction * pageSize));
+      fitNews();
+      region.scrollTop = items[pageStart].getBoundingClientRect().top - list.getBoundingClientRect().top;
+      updateButtons();
+    }
+
+    newer.addEventListener('click', () => turnPage(-1));
+    older.addEventListener('click', () => turnPage(1));
     region.addEventListener('scroll', updateButtons, { passive: true });
-    document.getElementById('homepage-news-controls').hidden = false;
     fitNews();
     if ('ResizeObserver' in window) {
       new ResizeObserver(fitNews).observe(list);

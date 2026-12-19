@@ -24,25 +24,81 @@ redirect_from:
 <p><em>He is also a co-founder and Chief Scientist at <a href="https://hexafuture.ai/">HexaFuture</a>. His team is looking for collaborators and interns. Please feel free to reach out.</em></p>
 
 # 🔥 News
-- *2026.10*: Selected as NeurIPS 2026 <strong>Top Area Chair</strong>.
-- *2026.06*: Two papers accepted to ICML 2026.
-- *2026.03*: Invited to serve as <strong>Area Chair</strong> for NeurIPS 2026 and <strong>Senior PC Member</strong> for CIKM 2026.
-- *2026.01*: One paper accepted to ICLR 2026.
-- *2025.11*: One paper accepted to AAAI 2026.
-- *2025.09*: Two papers accepted to NeurIPS 2025, with one <strong>Oral</strong>.
-- *2025.06*: One paper accepted to ICCV 2025.
-- *2025.06*: Invited to serve as <strong>Senior PC Member</strong> for CIKM 2025.
-- *2025.01*: Two papers accepted to ICLR 2025, with one <strong>Oral</strong>.
-- *2024.10*: Selected as NeurIPS 2024 <strong>Top Reviewer</strong>.
-- *2024.09*: Three papers accepted to NeurIPS 2024, with <strong>two Spotlights</strong>.
-- *2024.09*: Two papers accepted to EMNLP 2024.
-- *2024.05*: One paper accepted to ACL 2024.
-- *2024.04*: One paper accepted to NAACL 2024.
-- *2024.01*: 🎉 One paper accepted to ICLR 2024.
-- *2023.09*: 🎉 One paper accepted to NeurIPS 2023 (D&B Track).
-- *2023.05*: 🎉 One paper accepted to ACL 2023!
-- *2022.10*: 🎉 Two papers accepted by EMNLP 2022!
-- *2022.08*: 🎉 One paper accepted by NAACL 2022!
+
+<style>
+  #homepage-news {
+    max-height: 10em;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scroll-snap-type: y proximity;
+  }
+  #homepage-news > ul {
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin: 0;
+    padding: 0 0 0 1.4em;
+  }
+  #homepage-news > ul > li {
+    margin: 0;
+    padding: 0.25em 0;
+    line-height: 1.5;
+    scroll-snap-align: start;
+  }
+  #homepage-news:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>
+
+<div id="homepage-news" role="region" aria-label="News" tabindex="0">
+<ul>
+  <li><em>2026.12</em>: Five papers accepted to <a href="#iclr-2027"><strong>ICLR 2027</strong></a>.</li>
+  <li><em>2026.10</em>: Selected as NeurIPS 2026 <strong>Top Area Chair</strong>.</li>
+  <li><em>2026.06</em>: Two papers accepted to ICML 2026.</li>
+  <li><em>2026.03</em>: Invited to serve as <strong>Area Chair</strong> for NeurIPS 2026 and <strong>Senior PC Member</strong> for CIKM 2026.</li>
+  <li><em>2026.01</em>: One paper accepted to ICLR 2026.</li>
+  <li><em>2025.11</em>: One paper accepted to AAAI 2026.</li>
+  <li><em>2025.09</em>: Two papers accepted to NeurIPS 2025, with one <strong>Oral</strong>.</li>
+  <li><em>2025.06</em>: One paper accepted to ICCV 2025.</li>
+  <li><em>2025.06</em>: Invited to serve as <strong>Senior PC Member</strong> for CIKM 2025.</li>
+  <li><em>2025.01</em>: Two papers accepted to ICLR 2025, with one <strong>Oral</strong>.</li>
+  <li><em>2024.10</em>: Selected as NeurIPS 2024 <strong>Top Reviewer</strong>.</li>
+  <li><em>2024.09</em>: Three papers accepted to NeurIPS 2024, with <strong>two Spotlights</strong>.</li>
+  <li><em>2024.09</em>: Two papers accepted to EMNLP 2024.</li>
+  <li><em>2024.05</em>: One paper accepted to ACL 2024.</li>
+  <li><em>2024.04</em>: One paper accepted to NAACL 2024.</li>
+  <li><em>2024.01</em>: 🎉 One paper accepted to ICLR 2024.</li>
+  <li><em>2023.09</em>: 🎉 One paper accepted to NeurIPS 2023 (D&B Track).</li>
+  <li><em>2023.05</em>: 🎉 One paper accepted to ACL 2023!</li>
+  <li><em>2022.10</em>: 🎉 Two papers accepted by EMNLP 2022!</li>
+  <li><em>2022.08</em>: 🎉 One paper accepted by NAACL 2022!</li>
+</ul>
+</div>
+
+<script>
+  (() => {
+    const region = document.getElementById('homepage-news');
+    const list = region.querySelector('ul');
+
+    function fitFiveItems() {
+      const sixth = list.children[5];
+      if (sixth) {
+        const height = sixth.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        region.style.maxHeight = height + 'px';
+      } else {
+        region.style.maxHeight = 'none';
+      }
+    }
+
+    fitFiveItems();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(fitFiveItems).observe(list);
+    } else {
+      window.addEventListener('resize', fitFiveItems);
+    }
+  })();
+</script>
+
 <!-- - *2022.06*: &nbsp;🎉🎉 Our textual backdoor learning toolkit *OpenBackdoor* has been released. Please check out [here](https://github.com/thunlp/OpenBackdoor)! -->
 
 # 📝 Preprint&Technical Report
@@ -68,12 +124,6 @@ redirect_from:
 
 - **OpenWorldLib: A Unified Codebase and Definition of Advanced World Models** [\[Paper\]](https://arxiv.org/abs/2604.04707)<br>
 **DataFlow Team**
-
-- **Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools** [\[Paper\]](https://arxiv.org/abs/2609.39018)<br>
-Shijia Ge, Alex Zhou, Jianshu Zeng, Yexing Wan, Di Wu, Zelin Zheng, Yazhe Wang, Zhiqi Jia, Xuan Shangguan, Jay Zhu, Yijun Liu, Lingyu He, Sihang Wu, Xiao He†, **Hongcheng Gao**†
-
-- **EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?** [\[Paper\]](https://arxiv.org/abs/2609.37686)<br>
-**Hongcheng Gao**\*†, Hailong Qu\*, Yu Lei\*, Henghui Sun, Haoyang Li, Yipeng Wei, Naihao Xue, Xiaohan Yu, Zhuo Tao et al.
 
 - **Self-Evolving Coding Agents: From Digital Programs to Physical-World Intelligence** [\[Paper\]](https://arxiv.org/abs/2609.35432)<br>
 **Hongcheng Gao**\*‡, Jingjing Zhou\*, Zelin Zheng, Shijia Ge, Jay Zhu, Yazhe Wang, Jianshu Zeng, Xuan Shangguan, Di Wu, Lingyu He, Zhiqi Jia, Sihang Wu†, Xiao He†
@@ -102,6 +152,30 @@ Baolong Bi, Shenghua Liu, Yiwei Wang, Lingrui Mei, **Hongcheng Gao**, Junfeng Fa
 
 # 📝 Publications
 \* indicates equal contribution; † indicates corresponding author; ‡ indicates project lead.
+
+<span class="anchor" id="iclr-2027"></span>
+
+**2027**
+
+- **EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?** [\[Paper\]](https://arxiv.org/abs/2609.37686)<br>
+**Hongcheng Gao**\*†, Hailong Qu\*, Yu Lei\*, Henghui Sun, Haoyang Li, Yipeng Wei, Naihao Xue, Xiaohan Yu, Zhuo Tao et al.<br>
+***ICLR 2027***
+
+- **Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools** [\[Paper\]](https://arxiv.org/abs/2609.39018)<br>
+Shijia Ge, Alex Zhou, Jianshu Zeng, Yexing Wan, Di Wu, Zelin Zheng, Yazhe Wang, Zhiqi Jia, Xuan Shangguan, Jay Zhu, Yijun Liu, Xiao He†, **Hongcheng Gao**†<br>
+***ICLR 2027***
+
+- **When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks**<br>
+Alex Zhou, Junhao Wu, **Hongcheng Gao**, Xueyang Zhou, Di Zhu, Zhenghao Zhang, Yixiao Huo, Yongchao Chen<br>
+***ICLR 2027***
+
+- **Suppression or Relocation? Safe-Anchored Relocation for LLM Unlearning**<br>
+Peng Cui, Xiaotian Lin, **Hongcheng Gao**, Luqing Wang, Yuyu Luo, Lijie Hu<br>
+***ICLR 2027***
+
+- **OmniaBench: Benchmarking General AI Agents Across Diverse Scenarios**<br>
+Chengyu Shen, Yujie Fu, Gangtao Xin, Yanheng Hou, Wenlong Fei, Guojie Zhu, Jiawei Li, **Hongcheng Gao** et al.<br>
+***ICLR 2027***
 
 **2026**
 
